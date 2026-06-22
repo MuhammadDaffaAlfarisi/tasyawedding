@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tasya Wedding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fcf8f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* CONTAINER UTAMA (SPLIT SCREEN LAYOUT) */
+        .split-container {
+            display: flex;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(212, 163, 115, 0.15);
+            overflow: hidden;
+            width: 100%;
+            max-width: 850px;
+            min-height: 500px;
+        }
+
+        /* SISI KIRI: TAMPILAN GAMBAR ESTETIK BERGAYA WEDDING */
+        .image-side {
+            flex: 1;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .image-side h2 {
+            font-family: 'Georgia', serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .image-side p {
+            font-size: 14px;
+            opacity: 0.9;
+            max-width: 280px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* SISI KANAN: TEMPAT FORM LOGIN ASLI ANDA */
+        .login-side {
+            flex: 1;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-side h2 {
+            color: #444;
+            font-family: 'Georgia', serif;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #d4a373;
+            box-shadow: 0 0 5px rgba(212, 163, 115, 0.3);
+        }
+
+        .btn-login {
+            background-color: #d4a373;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #b98453;
+        }
+
+        /* RESPONSIVE: Menyembunyikan gambar otomatis di layar HP */
+        @media (max-width: 768px) {
+            .image-side {
+                display: none;
+            }
+            .split-container {
+                max-width: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-container">
+        
+        <div class="image-side">
+            <h2>Tasya Wedding Gallery</h2>
+            <p>Mengabadikan momen terindah dan mewujudkan pernikahan impian Anda menjadi kenyataan.</p>
+        </div>
+
+        <div class="login-side">
+            <h2>Selamat Datang</h2>
+            <p class="subtitle">Silakan masuk menggunakan akun Anda</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username / Email</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password Anda" required>
+                </div>
+
+                <button type="submit" class="btn-login">Masuk</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === 'tasya' && pass === 'tasya123') {
+                
+                // 1. Tembak semua variasi session key
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('isloggedin', 'true');
+                localStorage.setItem('login', 'true');
+                localStorage.setItem('status', 'login');
+                
+                // 2. SOLUSI TOTAL: Bersihkan penyimpanan secara paksa tiap kali jendela / tab ditutup
+                // atau dialihkan kembali ke login.html, guna menjamin siklus logout tetap berjalan.
+                localStorage.removeItem('logoutTriggered');
+
+                alert('Login Berhasil! Mengalihkan ke halaman utama...');
+                window.location.href = 'index.html'; 
+            } else {
+                alert('Username atau Password salah! Silakan coba lagi.');
+            }
+        });
+
+        // Tambahan pelindung di sisi browser untuk menghancurkan sisa sesi usang
+        window.addEventListener('load', function() {
+            if (document.referrer.includes('index.html')) {
+                localStorage.clear(); 
+            }
+        });
+    </script>
+</body>
+</html>

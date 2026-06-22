@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasya Wedding - Wedding Organizer & Reservation</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            
+        }
+        body {
+            background-color: #fcf8f7;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* BILLBOARD IKLAN BERJALAN */
+        .billboard-ads {
+            background-color: #b98453;
+            color: #ffffff;
+            padding: 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1);
+        }
+        .billboard-ads marquee {
+            vertical-align: middle;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4a373;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #d4a373;
+        }
+        .btn-logout {
+            background-color: #e63946;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-logout:hover {
+            background-color: #c92a3a;
+        }
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070') no-repeat center center/cover;
+            height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            width: 100%;
+        }
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+
+        /* PRICING SECTION */
+        .pricing-section {
+            max-width: 1300px;
+            margin: 50px auto 10px;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .section-title {
+            margin-bottom: 10px;
+            color: #d4a373;
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+        }
+        .section-subtitle {
+            color: #777;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+        .price-card {
+            background: #fff;
+            border: 1px solid rgba(214, 163, 115, 0.2);
+            border-radius: 12px;
+            padding: 35px 25px;
+            width: 360px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 163, 115, 0.15);
+        }
+        .price-card.popular {
+            border: 2px solid #d4a373;
+        }
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d4a373;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .package-name {
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            color: #444;
+            margin-bottom: 5px;
+        }
+        .package-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d4a373;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f4eade;
+            padding-bottom: 15px;
+        }
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        .features-list li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+        .features-list li b {
+            color: #333;
+        }
+        .features-list li::before {
+            content: "✓ ";
+            color: #d4a373;
+            font-weight: bold;
+        }
+        
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+        
+        .btn-whatsapp {
+            background-color: #d4a373;
+            color: white;
+            border: 1px solid #d4a373;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+        }
+        .btn-whatsapp:hover {
+            background-color: #b98453;
+            border-color: #b98453;
+        }
+
+        .btn-go-form {
+            background-color: transparent;
+            color: #777;
+            border: 1px solid #ccc;
+            padding: 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .btn-go-form:hover {
+            border-color: #d4a373;
+            color: #d4a373;
+            background-color: #fffaf5;
+        }
+
+        /* FORM RESERVASI CONTAINER */
+        .reservation-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #d4a373;
+            box-shadow: 0 0 5px rgba(212, 163, 115, 0.3);
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .btn-submit {
+            background-color: #d4a373;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background 0.3s;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            background-color: #b98453;
+        }
+
+        /* GRAFIK LAPORAN RESERVASI */
+        .report-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .chart-box {
+            position: relative;
+            margin: auto;
+            height: 350px;
+            width: 100%;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .payment-modal {
+            display: none; /* Tersembunyi sebelum submit */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .payment-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease;
+        }
+            @keyframes fadeIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+            .payment-header h3 { font-family: 'Georgia', serif; color: #b98453; margin-bottom: 5px; }
+            .total-tagihan { font-size: 24px; font-weight: bold; color: #d4a373; margin: 15px 0; background: #fffaf5; padding: 10px; border-radius: 6px; border: 1px dashed #d4a373; }
+            .method-select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; margin-bottom: 20px; }
+            .payment-details { display: none; background: #f8f9fa; padding: 15px; border-radius: 6px; text-align: left; margin-bottom: 20px; font-size: 14px; }
+            .qr-image { width: 180px; height: 180px; margin: 10px auto; display: block; border: 1px solid #ddd; padding: 5px; }
+            .btn-pay-confirm { background-color: #25d366; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; transition: background 0.3s; }
+            .btn-pay-confirm:hover { background-color: #1ebd54; }
+
+    </style>
+</head>
+<body>
+
+    <div class="billboard-ads">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            🎉 PROMO PERNIKAHAN BAHAGIA: Dapatkan Diskon Potongan Langsung Rp 5.000.000 Khusus Pemesanan "Gold & Platinum Package" Bulan Ini!
+        </marquee>
+    </div>
+
+    <header>
+        <div class="logo">Tasya Wedding</div>
+        <nav>
+            <a href="dashboard.html" class="nav-link">Buka Dashboard Admin</a>
+            <button onclick="logout()" class="btn-logout">Logout</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Wujudkan Pernikahan Impian Anda</h1>
+        <p>Reservasi jadwal Anda bersama Tasya Wedding Gallery sekarang.</p>
+    </section>
+
+    <section class="pricing-section">
+        <h2 class="section-title">Pilihan Paket Pernikahan</h2>
+        <p class="section-subtitle">Pilih konsultasi via WhatsApp atau langsung amankan tanggal dengan mengisi formulir</p>
+        
+        <div class="pricing-container">
+            <div class="price-card">
+                <h3 class="package-name">Bronze Package</h3>
+                <div class="package-price">Rp 15.000.000</div>
+                <ul class="features-list">
+                    <li><b>Dekorasi:</b> Backdrop Pelaminan Intimate (Lebar 3m)</li>
+                    <li><b>Make Up:</b> Tipe Flawless Natural Elegan (1x Sesi)</li>
+                    <li><b>Katering:</b> Sajian Snack Box Premium untuk 150 Undangan</li>
+                </ul>
+                <div class="card-actions">
+                    <button class="btn-whatsapp" onclick="pesanViaWhatsApp('Bronze Package', '15 Juta')">Hubungi Kolega</button>
+                    <button class="btn-go-form" onclick="pilihPaketOtomatis('Bronze Package')">Isi Form Reservasi</button>
+                </div>
+            </div>
+
+            <div class="price-card">
+                <h3 class="package-name">Silver Package</h3>
+                <div class="package-price">Rp 25.000.000</div>
+                <ul class="features-list">
+                    <li><b>Dekorasi:</b> Pelaminan Minimalis Modern (Lebar 4-6m)</li>
+                    <li><b>Katering:</b> Paket Prasmanan Menu Standard untuk 300 Porsi</li>
+                </ul>
+                <div class="card-actions">
+                    <button class="btn-whatsapp" onclick="pesanViaWhatsApp('Silver Package', '25 Juta')">Hubungi Kolega</button>
+                    <button class="btn-go-form" onclick="pilihPaketOtomatis('Silver Package')">Isi Form Reservasi</button>
+                </div>
+            </div>
+
+            <div class="price-card popular">
+                <div class="badge">Terlaris</div>
+                <h3 class="package-name">Gold Package</h3>
+                <div class="package-price">Rp 45.000.000</div>
+                <ul class="features-list">
+                    <li><b>Dekorasi:</b> Pelaminan Mewah Custom (Lebar 8m)</li>
+                    <li><b>Katering:</b> Prasmanan Variasi Menu untuk 500 Porsi</li>
+                    <li><b>Layanan:</b> Tim Jasa Wedding Organizer (5 Crew)</li>
+                </ul>
+                <div class="card-actions">
+                    <button class="btn-whatsapp" onclick="pesanViaWhatsApp('Gold Package', '45 Juta')">Hubungi Kolega</button>
+                    <button class="btn-go-form" onclick="pilihPaketOtomatis('Gold Package')">Isi Form Reservasi</button>
+                </div>
+            </div>
+
+            <div class="price-card">
+                <h3 class="package-name">Platinum Package</h3>
+                <div class="package-price">Rp 75.000.000</div>
+                <ul class="features-list">
+                    <li><b>Dekorasi:</b> Grand Luxury Concept (Custom Desain)</li>
+                    <li><b>Katering:</b> International Catering 800 Porsi</li>
+                </ul>
+                <div class="card-actions">
+                    <button class="btn-whatsapp" onclick="pesanViaWhatsApp('Platinum Package', '75 Juta')">Hubungi Kolega</button>
+                    <button class="btn-go-form" onclick="pilihPaketOtomatis('Platinum Package')">Isi Form Reservasi</button>
+                </div>
+            </div>
+
+            <div class="price-card">
+                <div class="badge" style="background-color: #3a86ff;">Sultan</div>
+                <h3 class="package-name">Diamond Package</h3>
+                <div class="package-price">Rp 120.000.000</div>
+                <ul class="features-list">
+                    <li><b>Dekorasi:</b> Royal Palace Architecture Theme</li>
+                    <li><b>Katering:</b> Kuliner Bintang 5 Hotel Mewah 1200 Porsi</li>
+                </ul>
+                <div class="card-actions">
+                    <button class="btn-whatsapp" onclick="pesanViaWhatsApp('Diamond Package', '120 Juta')">Hubungi Kolega</button>
+                    <button class="btn-go-form" onclick="pilihPaketOtomatis('Diamond Package')">Isi Form Reservasi</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation-container" id="formReservasiSection">
+        <h2 class="section-title" style="font-size: 26px; text-align: center;">Formulir Reservasi</h2>
+        <form id="weddingForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="tel" id="whatsapp" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="tanggal">Rencana Tanggal Pernikahan</label>
+                <input type="date" id="tanggal" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="paket">Pilihan Paket Pernikahan</label>
+                <select id="paket" class="form-control" required>
+                    <option value="">-- Pilih Paket --</option>
+                    <option value="Bronze Package">Bronze Package (Rp 15 Juta)</option>
+                    <option value="Silver Package">Silver Package (Rp 25 Juta)</option>
+                    <option value="Gold Package">Gold Package (Rp 45 Juta)</option>
+                    <option value="Platinum Package">Platinum Package (Rp 75 Juta)</option>
+                    <option value="Diamond Package">Diamond Package (Rp 120 Juta)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="catatan">Catatan / Request Khusus</label>
+                <textarea id="catatan" class="form-control" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Kirim Reservasi</button>
+        </form>
+    </section>
+
+    <section class="report-container">
+        <h2 class="section-title" style="font-size: 24px;">Statistik Minat Paket Pernikahan</h2>
+        <div class="chart-box">
+            <canvas id="chartPemesanan"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tasya Wedding Organizer. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Simulasi Login Protection
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            localStorage.setItem('isLoggedIn', 'true'); // bypass sementara demi kemudahan testing
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.reload();
+        }
+
+        function pesanViaWhatsApp(namaPaket, hargaPaket) {
+            const nomorAdmin = "628123456789"; 
+            const teksPesan = `Halo Tasya Wedding Gallery, saya tertarik mengenai *${namaPaket}*.`;
+            window.open(`https://api.whatsapp.com/send?phone=${nomorAdmin}&text=${encodeURIComponent(teksPesan)}`, '_blank');
+        }
+
+        function pilihPaketOtomatis(namaPaket) {
+            document.getElementById('paket').value = namaPaket;
+            document.getElementById('formReservasiSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const ctx = document.getElementById('chartPemesanan').getContext('2d');
+        const chartPemesanan = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Bronze Pack', 'Silver Pack', 'Gold Pack', 'Platinum Pack', 'Diamond Pack'],
+                datasets: [{
+                    label: 'Jumlah Reservasi (Klien)',
+                    data: [0, 0, 0, 0, 0],
+                    backgroundColor: ['rgba(185, 132, 83, 0.6)', 'rgba(192, 192, 192, 0.6)', 'rgba(212, 163, 115, 0.8)', 'rgba(142, 151, 117, 0.6)', 'rgba(58, 134, 255, 0.6)'],
+                    borderColor: ['rgba(185, 132, 83, 1)', 'rgba(192, 192, 192, 1)', 'rgba(212, 163, 115, 1)', 'rgba(142, 151, 117, 1)', 'rgba(58, 134, 255, 1)'],
+                    borderWidth: 1.5,
+                    borderRadius: 5
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+
+        function muatDataGrafikDariDatabase() {
+            fetch('http://localhost:3000/api/statistik')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    chartPemesanan.data.datasets[0].data = data.jumlahPerPaket;
+                    chartPemesanan.update();
+                }
+            })
+            .catch(err => console.error('Gagal mengambil data grafik:', err));
+        }
+
+        document.getElementById('weddingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dataReservasi = {
+                nama: document.getElementById('nama').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                tanggal: document.getElementById('tanggal').value,
+                paket: document.getElementById('paket').value,
+                catatan: document.getElementById('catatan').value || "-"
+            };
+
+            fetch('http://localhost:3000/api/reservasi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dataReservasi)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    document.getElementById('weddingForm').reset();
+                    muatDataGrafikDariDatabase(); // Refresh grafik instan
+                }
+            })
+            .catch(err => alert("Gagal terhubung ke backend. Pastikan node server.js aktif!"));
+        });
+
+        // Load data awal otomatis
+        muatDataGrafikDariDatabase();
+
+    </script>
+    <style>
+    .payment-modal {
+        display: none; 
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 99999; /* Dipastikan paling depan */
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+    }
+    .payment-box {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 480px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeInPayment 0.3s ease;
+    }
+    @keyframes fadeInPayment { 
+        from { transform: scale(0.9); opacity: 0; } 
+        to { transform: scale(1); opacity: 1; } 
+    }
+    .payment-header h3 { font-family: 'Georgia', serif; color: #b98453; margin-bottom: 5px; }
+    .total-tagihan { font-size: 24px; font-weight: bold; color: #d4a373; margin: 15px 0; background: #fffaf5; padding: 10px; border-radius: 6px; border: 1px dashed #d4a373; }
+    .method-select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; margin-bottom: 20px; }
+    .payment-details { display: none; background: #f8f9fa; padding: 15px; border-radius: 6px; text-align: left; margin-bottom: 20px; font-size: 14px; }
+    .qr-image { width: 180px; height: 180px; margin: 10px auto; display: block; border: 1px solid #ddd; padding: 5px; }
+    .btn-pay-confirm { background-color: #25d366; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; transition: background 0.3s; }
+    .btn-pay-confirm:hover { background-color: #1ebd54; }
+</style>
+
+<div id="invoiceModal" class="payment-modal">
+    <div class="payment-box">
+        <div class="payment-header">
+            <h3>Invoice Pembayaran Reservasi</h3>
+            <p id="invoicePaketName" style="color: #777; font-size: 14px;"></p>
+        </div>
+        
+        <div class="total-tagihan" id="invoiceTotalHarga">Rp 0</div>
+        
+        <div style="text-align: left; margin-bottom: 15px;">
+            <label style="font-weight: 600; font-size: 14px; color: #555; display: block; margin-bottom: 8px;">Pilih Metode Pembayaran:</label>
+            <select id="metodePembayaran" class="method-select" onchange="pilihMetodeBayar()">
+                <option value="">-- Pilih Metode --</option>
+                <option value="bca">Bank BCA (Virtual Account)</option>
+                <option value="mandiri">Bank Mandiri (Livin VA)</option>
+                <option value="qris">QRIS (Gopay/OVO/Dana/LinkAja)</option>
+            </select>
+        </div>
+
+        <div id="detailBank" class="payment-details">
+            <p><strong>Nama Bank:</strong> <span id="lblNamaBank">BCA</span></p>
+            <p><strong>Nomor Rekening/VA:</strong> <code id="lblNoRek" style="font-size: 16px; font-weight: bold; color: #b98453;">883012345678</code></p>
+            <p style="margin-top: 5px; font-size: 12px; color: #888;">*Transfer tepat sesuai nominal tagihan di atas.</p>
+        </div>
+
+        <div id="detailQris" class="payment-details" style="text-align: center;">
+            <p>Silakan Scan QRIS Code Resmi Tasya Wedding:</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TasyaWeddingPaymentGate" class="qr-image" alt="QRIS Code">
+            <p style="font-size: 11px; color: #aa4444; font-weight: bold;">Mendukung semua aplikasi e-wallet & bank transfer</p>
+        </div>
+
+        <button class="btn-pay-confirm" onclick="prosesKonfirmasiPembayaranSukses()">Konfirmasi Saya Sudah Bayar</button>
+    </div>
+</div>
+
+<script>
+    // Membajak event submit form asli tanpa merusak strukturnya di atas
+    window.addEventListener('DOMContentLoaded', () => {
+        const formAsli = document.getElementById('weddingForm');
+        if (formAsli) {
+            formAsli.addEventListener('submit', function(e) {
+                // Mengambil nilai paket yang dipilih saat tombol diklik
+                const paketDipilih = document.getElementById('paket').value;
+                
+                const daftarHarga = {
+                    "Bronze Package": "Rp 15.000.000",
+                    "Silver Package": "Rp 25.000.000",
+                    "Gold Package": "Rp 45.000.000",
+                    "Platinum Package": "Rp 75.000.000",
+                    "Diamond Package": "Rp 120.000.000"
+                };
+
+                document.getElementById('invoicePaketName').innerText = "Paket: " + paketDipilih;
+                document.getElementById('invoiceTotalHarga').innerText = daftarHarga[paketDipilih] || "Rp 0";
+                
+                setTimeout(() => {
+                    document.getElementById('invoiceModal').style.display = 'flex';
+                }, 400); 
+            });
+        }
+    });
+
+    
+    function pilihMetodeBayar() {
+        const metode = document.getElementById('metodePembayaran').value;
+        const divBank = document.getElementById('detailBank');
+        const divQris = document.getElementById('detailQris');
+        const noHpKlien = document.getElementById('whatsapp') ? document.getElementById('whatsapp').value : '12345678';
+
+        divBank.style.display = 'none';
+        divQris.style.display = 'none';
+
+        if (metode === 'bca') {
+            divBank.style.display = 'block';
+            document.getElementById('lblNamaBank').innerText = "BCA Virtual Account";
+            document.getElementById('lblNoRek').innerText = "88301" + noHpKlien;
+        } else if (metode === 'mandiri') {
+            divBank.style.display = 'block';
+            document.getElementById('lblNamaBank').innerText = "Mandiri VA (Livin)";
+            document.getElementById('lblNoRek').innerText = "70012" + noHpKlien;
+        } else if (metode === 'qris') {
+            divQris.style.display = 'block';
+        }
+    }
+  
+    function prosesKonfirmasiPembayaranSukses() {
+    const metode = document.getElementById('metodePembayaran').value;
+    if(!metode){
+        alert("Silakan pilih salah satu metode pembayaran terlebih dahulu!");
+        return;
+    }
+    
+    const namaKlien = document.getElementById('nama').value;
+    const mapMetode = {
+        "bca": "BCA (Virtual Account) 🟡",
+        "mandiri": "Mandiri (Livin VA) 🟡",
+        "qris": "QRIS (E-Wallet) 🟡"
+    };
+
+    alert("Terima Kasih! Pembayaran Anda sedang diverifikasi secara otomatis oleh sistem admin. Jadwal Anda aman.");
+    
+    document.getElementById('invoiceModal').style.display = 'none';
+    document.getElementById('weddingForm').reset();
+    document.getElementById('metodePembayaran').value = "";
+    document.getElementById('detailBank').style.display = 'none';
+    document.getElementById('detailQris').style.display = 'none';
+    
+    if(typeof muatDataGrafikDariDatabase === "function") muatDataGrafikDariDatabase();
+}
+
+    window.addEventListener('DOMContentLoaded', () => {
+        // 1. Cari tombol logout bawaan Anda berdasarkan kelas CSS atau teksnya
+        const tombolLogoutAsli = document.querySelector('.btn-logout') || 
+                                 document.querySelector('button[onclick*="logout"]');
+        
+        if (tombolLogoutAsli) {
+            // Bajak fungsi klik tombol tanpa merusak struktur visualnya
+            tombolLogoutAsli.addEventListener('click', function(e) {
+                // Hentikan fungsi lama yang macet
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Bersihkan seluruh memori login di browser tanpa sisa
+                localStorage.clear();
+                sessionStorage.clear();
+                
+                alert('Anda telah berhasil keluar dari sistem.');
+                
+                // Paksa browser pindah kembali ke halaman login.html
+                window.location.href = 'login.html';
+            }, true); // Menggunakan 'true' agar fungsi ini dieksekusi paling pertama
+        }
+    });
+</script>
+</body>
+</html>

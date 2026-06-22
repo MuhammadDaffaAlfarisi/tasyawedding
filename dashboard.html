@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Tasya Wedding</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+        .sidebar h2 {
+            font-family: 'Georgia', serif;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #d4a373;
+        }
+        .sidebar a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #34495e;
+            color: #fff;
+            border-left: 4px solid #d4a373;
+        }
+        .main-content {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 40px;
+            background-color: #fcf8f7;
+        }
+        .header-dash {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f4eade;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .chart-card, .table-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(214, 163, 115, 0.15);
+            margin-bottom: 30px;
+        }
+        .chart-box-dash {
+            position: relative;
+            height: 320px;
+            width: 100%;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+        }
+        th {
+            background-color: #fffaf5;
+        }
+        .badge-table {
+            background-color: #e1f5fe;
+            color: #0288d1;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        /* Style baru untuk status pembayaran */
+        .badge-payment {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Tasya Admin</h2>
+        <a href="#" class="active">📊 Ringkasan Laporan</a>
+        <a href="index.html">🏠 Lihat Website Utama</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-dash">
+            <div>
+                <h1>Dashboard Statistik Pernikahan</h1>
+                <p style="color: #777;">Sinkronisasi Real-Time dengan Database</p>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Grafik Antusiasme Pilihan Paket Pernikahan</h3>
+            <div class="chart-box-dash">
+                <canvas id="chartDashboardAdmin"></canvas>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3>Daftar Lengkap Antrean Masuk (Database Riil)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Klien</th>
+                        <th>WhatsApp</th>
+                        <th>Tanggal Pernikahan</th>
+                        <th>Paket Pilihan</th>
+                        <th>Status / Metode Bayar</th> <th>Catatan Khusus</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelReservasiBody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #aaa;">Mengambil data database...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const ctxDash = document.getElementById('chartDashboardAdmin').getContext('2d');
+        const chartDashboardAdmin = new Chart(ctxDash, {
+            type: 'bar',
+            data: {
+                labels: ['Bronze Pack', 'Silver Pack', 'Gold Pack', 'Platinum Pack', 'Diamond Pack'],
+                datasets: [{
+                    label: 'Total Pesanan Masuk (Database)',
+                    data: [0, 0, 0, 0, 0],
+                    backgroundColor: ['rgba(185, 132, 83, 0.6)', 'rgba(192, 192, 192, 0.6)', 'rgba(212, 163, 115, 0.8)', 'rgba(142, 151, 117, 0.6)', 'rgba(58, 134, 255, 0.6)'],
+                    borderColor: ['rgba(185, 132, 83, 1)', 'rgba(192, 192, 192, 1)', 'rgba(212, 163, 115, 1)', 'rgba(142, 151, 117, 1)', 'rgba(58, 134, 255, 1)'],
+                    borderWidth: 1.5,
+                    borderRadius: 5
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+
+        function refreshDataDashboard() {
+            fetch('http://localhost:3000/api/statistik')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        // 1. Sinkronisasi Grafik
+                        chartDashboardAdmin.data.datasets[0].data = data.jumlahPerPaket;
+                        chartDashboardAdmin.update();
+
+                        // 2. Sinkronisasi Tabel Antrean
+                        const tabelBody = document.getElementById('tabelReservasiBody');
+                        tabelBody.innerHTML = '';
+
+                        if (data.dataMentah.length === 0) {
+                            tabelBody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Belum ada data masuk.</td></tr>`;
+                            return;
+                        }
+
+                        data.dataMentah.forEach((item, index) => {
+                            const metodeBayar = item.metodeBayar || "Belum Bayar 🔴";
+
+                            tabelBody.innerHTML += `
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td><b>${item.nama}</b></td>
+                                    <td><a href="https://wa.me/${item.whatsapp}" target="_blank" style="color:#25d366; text-decoration:none;">${item.whatsapp} 🟢</a></td>
+                                    <td>${item.tanggal}</td>
+                                    <td><span class="badge-table">${item.paket}</span></td>
+                                    <td><span class="badge-payment">${metodeBayar}</span></td> <td>${item.catatan}</td>
+                                </tr>
+                            `;
+                        });
+                    }
+                })
+                .catch(err => console.error('Gagal memuat data dashboard:', err));
+        }
+
+        refreshDataDashboard();
+        setInterval(refreshDataDashboard, 5000);
+    </script>
+</body>
+</html>
